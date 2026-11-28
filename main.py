@@ -13,14 +13,20 @@ def draw_background(screen: pygame.Surface) -> None:
     pygame.draw.rect(screen, "#00FF00", (0, 600, 1200, 300))
     # pygame.draw.rect(screen, "#FFFFFF", (100, 100, 300, 100))
 
+class Brain:
+    def __init__(self, cell: int, conect: int) -> None:
+        self.w = []
+        self.cell = cell
+        self.conect = conect
+
 class Animal:
     def __init__(self, x: float, y:float) -> None:
-        self.x=x
-        self.y=y
-        self.l_rot1=[0, 0, 0 , 0]
-        self.l_rot2=[0, 0, 0 , 0]
-        self.l_pos1=[]
-        self.l_pos2=[]
+        self.x = x
+        self.y = y
+        self.l_rot1 = [0, 0, 0 , 0]
+        self.l_rot2 = [0, 0, 0 , 0]
+        self.l_pos1 = []
+        self.l_pos2 = []
 
     def draw(self, screen: pygame.Surface) -> None:
         pygame.draw.rect(screen, "yellow", (self.x, self.y, 200, 100))
