@@ -1,4 +1,5 @@
 import pygame
+import math
 
 pygame.init()
 
@@ -15,9 +16,10 @@ def draw_background(screen: pygame.Surface) -> None:
 
 class Brain:
     def __init__(self, cell: int, conect: int) -> None:
-        self.w = []
         self.cell = cell
         self.conect = conect
+        self.data = []
+
 
 class Animal:
     def __init__(self, x: float, y:float) -> None:
@@ -30,7 +32,12 @@ class Animal:
 
     def draw(self, screen: pygame.Surface) -> None:
         pygame.draw.rect(screen, "yellow", (self.x, self.y, 200, 100))
-        pygame.draw.line(screen, "black", (self.x+2, self.y+100), (self.x+2, self.y+150), width=5)
+        pygame.draw.rect(screen, "#EDF039", (self.x + 160, self.y - 40, 80, 80))
+        pygame.draw.line(screen, "black", (self.x + 22, self.y +100), (self.x + 22, self.y + 150), width=5)
+        pygame.draw.line(screen, "black", (self.x + 177, self.y + 100), (self.x + 177, self.y + 150), width=5)
+        pygame.draw.arc(screen, "black", (self.x + 165, self.y - 10, 70, 30), -math.pi/4*3, -math.pi/4)
+        pygame.draw.circle(screen, "black", (self.x + 182, self.y - 10), 2)
+        pygame.draw.circle(screen, "black", (self.x + 212, self.y - 10), 2)
 
 testa = Animal(100.0, 200.0)
 
